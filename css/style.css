@@ -1,0 +1,108 @@
+:root{
+    --bg-page: #ece4d8;
+    --akzentfarbe: rgb(255, 136, 130);
+    --flaechenfarbe1: rgb(157, 190, 184);
+    --flaechenfarbe2: rgb(255, 194, 180);
+    --textfarbe: rgb(25, 67, 80);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+}
+
+p {
+  color: var(--textfarbe);
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    background-color: var(--bg-page);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.recipe-meta__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    color: var(--textfarbe);
+    font-variant-numeric: tabular-nums;
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+}
+
+.button {
+  background-color: var(--akzentfarbe);
+  border: 2px solid var(--akzentfarbe);
+  border-radius: 12px;
+  color: var(--textfarbe);
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  }
+
+.button:hover {
+    box-shadow:0 8px 16px 0 rgba(0,0,0,0.6)
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.tinted-box {
+    background-color: rgb(from var(--flaechenfarbe1) r g b / 0.6);
+    color: var(--textfarbe);
+    border: 1px solid var(--textfarbe);
+    border-radius: 15px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#recipes-list{
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    padding: 0.75rem;
+    
+}
+
+.text {
+    color: var(--textfarbe);
+}
+
+.ingredients-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.ingredient-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.ingredient-amount {
+    flex: 0 0 auto;
+    min-width: 5.5rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}

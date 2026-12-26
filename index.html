@@ -1,0 +1,34 @@
+<body>
+    <head>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <section id="login-section">
+        <form id="login-form">
+            <div class="container">
+            <label class="text" for="email" data-i18n="email"></label>
+            <input class="text" type="email" placeholder="Enter Email" name="email" id="email" required>
+
+            <label class="text" for="psw" data-i18n="psw"></label>
+            <input class="text" type="password" placeholder="Enter Password" name="password" id="psw" required>
+
+            <button class="button" type="submit" data-i18n="login"></button>
+            <p id="login-error"></p>
+            </div>
+        </form>
+    </section>
+
+    <main id="app-section" hidden>
+        <div id="recipe-controls" class="button-group">
+            <button id="show-random-recipe-btn" class="button" type="submit" data-i18n="showRandomRecipe_btn" ></button>
+            <button id="filter-ingredients-btn" class="button" type="submit" data-i18n="filterIngredients_btn" ></button>
+            <button id="show-all-btn" class="button" type="submit" data-i18n="showAll_btn" ></button>
+        </div>
+        <div id="filter-panel" hidden>
+            <input id="filter-text" type="text" placeholder="Titel oder Zutat...">
+            <input id="filter-time" type="number" placeholder="Max. Minuten">
+        </div>
+        <div id="recipes-list"></div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
