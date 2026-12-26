@@ -34,6 +34,7 @@ async function loadRecipes() {
   }
 
   allRecipes = data ?? [];
+  renderRecipes(allRecipes);
 }
 
 function renderRecipes(recipes) {
@@ -54,7 +55,7 @@ function renderRecipes(recipes) {
       ? `Zubereitungszeit: ${recipe.prep_time_minutes} Min.`
       : 'Zubereitungszeit: –';
 
-    const servings = document. createElement('p');
+    const servings = document.createElement('p');
     servings.className = 'recipe-meta__item';
     if (recipe.servings != null) {
       const einheit = recipe.servings === 1 ? 'Portion' : 'Portionen';
