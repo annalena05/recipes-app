@@ -5,11 +5,6 @@ const SUPABASE_ANON_KEY = 'sb_publishable_BOIKfHV_KOv4SFHbmemTXw_7-lFo6WS';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const loginForm = document.getElementById('login-form');
-const emailInput = document.getElementById('email');
-const passwordInput = document.getElementById('psw');
-const loginError = document.getElementById('login-error');
-const loginSection = document.getElementById('login-section');
 const appSection = document.getElementById('app-section');
 const recipesList = document.getElementById('recipes-list');
 const filterBtn = document.getElementById('filter-ingredients-btn');
@@ -21,27 +16,8 @@ const filterTimeInput = document.getElementById('filter-time');
 
 let allRecipes = [];
 
-loginForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  loginError.textContent = '';
-
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  if (error) {
-    loginError.textContent = error.message;
-    return;
-  }
-
-  loginSection.hidden = true;
-  appSection.hidden = false;
-  loadRecipes();
-});
+appSection.hidden = false;
+loadRecipes();
 
 filterBtn.addEventListener('click', () => {
   filterPanel.hidden = !filterPanel.hidden;
