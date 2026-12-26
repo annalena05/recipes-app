@@ -1,11 +1,13 @@
-const CACHE_NAME = 'rezepte-app-v1';
+const CACHE_NAME = 'rezepte-app-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
   './js/labels.js',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
