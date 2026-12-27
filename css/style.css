@@ -198,3 +198,30 @@ fieldset {
   line-height: 1.5;
   resize: vertical;
 }
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--flaechenfarbe1) 45%, white);
+  border: 1px solid color-mix(in srgb, var(--textfarbe) 25%, transparent);
+  color: var(--textfarbe);
+  font-size: 0.875rem;
+}
+
+.tag-chip button {
+  all: unset;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0.15rem;
+}
+
