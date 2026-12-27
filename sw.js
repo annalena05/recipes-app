@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rezepte-app-v6';
+const CACHE_NAME = 'rezepte-app-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,27 +38,53 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
 
-  // Supabase-Daten immer frisch aus dem Netz (Network-First)
+  const request = event.request;
+  const url = new URL(request.url);
+
+  // Nur GET-Requests behandeln
+  if (request.method !== 'GET') return;
+
+  // Andere Domains nicht cachen
+  if (url.origin !== self.location.origin) return;
+
+  // Supabase immer direkt aus dem Netzwerk
   if (url.hostname.includes('supabase.co')) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
+    event.respondWith(fetch(request));
     return;
   }
 
-    // App-Dateien (Network-First mit Cache-Fallback)
-    event.respondWith(
-    fetch(event.request)
-        .then((response) => {
-        if (response.ok && event.request.method === 'GET') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
+  // HTML, CSS und JavaScript: Network First
+  event.respondWith(
+    fetch(request, { cache: 'no-store' })
+      .then((response) => {
 
+        if (response.ok) {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(request, copy));
+        }
+
+        return response;
+      })
+      .catch(async () => {
+
+        const cached = await caches.match(request);
+
+        if (cached) return cached;
+
+        // Offline-Fallback für HTML
+        if (request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+
+        return new Response('Offline - Datei nicht verfügbar', {
+          status: 503,
+          headers: {
+            'Content-Type': 'text/plain'
+          }
+        });
+      })
+  );
 });
