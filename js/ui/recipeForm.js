@@ -32,6 +32,7 @@ function createIngredientRow(prefill = {}) {
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
+    removeBtn.className = 'ingredient-remove';
     removeBtn.textContent = 'x';
     removeBtn.setAttribute('aria-label', 'Zutat entfernen');
     removeBtn.addEventListener('click', () => {

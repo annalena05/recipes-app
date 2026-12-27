@@ -3,6 +3,7 @@
     --akzentfarbe: rgb(255, 136, 130);
     --flaechenfarbe1: rgb(157, 190, 184);
     --flaechenfarbe2: rgb(255, 194, 180);
+    --flaechenfarbe3: rgb(209,226,223);
     --textfarbe: rgb(25, 67, 80);
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
@@ -66,7 +67,7 @@ textarea {
 }
 
 .tinted-box {
-    background-color: rgb(from var(--flaechenfarbe1) r g b / 0.6);
+    background-color: rgb(from var(--flaechenfarbe1) r g b / 0.8);
     color: var(--textfarbe);
     border: 1px solid var(--textfarbe);
     border-radius: 15px;
@@ -76,6 +77,12 @@ textarea {
     gap: 0.9rem;
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+#filter-panel input {
+    border-radius: 10px;
+    padding: 0.2rem;
+    background-color: var(--flaechenfarbe3);
 }
 
 #recipes-list{
@@ -111,7 +118,43 @@ textarea {
     text-align: right;
 }
 
+.ingredient-remove {
+    all:unset;
+    display: inline-grid;
+    place-items: center;
+    min-width: 12px;
+    min-height: 30px;
+    padding: 0 0.65rem;
+    margin-bottom: 0.4rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--textfarbe);
+    background-color: color-mix(in srgb, var(--akzentfarbe) 44%, transparent);
+    color: var(--textfarbe);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.ingredient-remove:hover {
+  background-color: color-mix(in srgb, var(--akzentfarbe) 48%, transparent);
+}
+
+.ingredient-remove:active {
+  transform: scale(0.96);
+}
+
+.ingredient-remove:focus-visible {
+  outline: 2px solid var(--textfarbe);
+  outline-offset: 2px;
+}
+
 #recipe-form input {
   width: 100%;
   box-sizing: border-box;
+  background-color: var(--flaechenfarbe3);
+  border-color: var(--textfarbe);
+  border-radius: 15px;
+  padding: 0.25rem;
+  margin: 0.5rem;
 }
