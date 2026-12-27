@@ -157,7 +157,7 @@ textarea {
 #recipe-form input {
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--akzentfarbe);
+  background-color: var(--flaechenfarbe3);
   border-color: var(--textfarbe);
   border-radius: 15px;
   padding: 0.25rem;
