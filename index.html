@@ -41,8 +41,18 @@
                 <fieldset>
                     <legend>Zutaten</legend>
                     <div id="form-ingredients-list"></div>
-                    <button id="add-ingredient-btn" class="button" type="button">+ Zutat</button>
+                    <button id="add-ingredient-btn" class="button-secondary" type="button">+ Zutat</button>
                 </fieldset>
+
+                <div class="form-group">
+                    <label for="recipe-instructions">Zubereitung</label>
+                    <textarea
+                        id="recipe-instructions"
+                        name="instructions"
+                        rows="6"
+                        placeholder="Schritte der Zubereitung eingeben ..."
+                    ></textarea>
+                </div>
 
                 <div class="button-group">
                     <button class="button" type="submit">Speichern</button>

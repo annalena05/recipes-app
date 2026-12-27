@@ -64,6 +64,7 @@ function collectPayload() {
     const title = form.querySelector('#recipe-title')?.value.trim() ?? '';
     const prepTimeRaw = form.querySelector('#recipe-time')?.value;
     const servingsRaw = form.querySelector('#recipe-servings')?.value;
+    const instructionsInput = form.querySelector('#recipe-instructions');
 
     if (!title) {
         throw new Error('Bitte einen Rezepttitel eingeben.');
@@ -88,11 +89,14 @@ function collectPayload() {
         throw new Error('Bitte mindestens eine Zutat angeben.');
     }
 
+    const instructions = instructionsInput.value.trim();
+
     return {
         title,
         prep_time_minutes: prepTimeRaw === '' ? null : Number(prepTimeRaw),
         servings: servingsRaw === '' ? null : Number(servingsRaw),
-        ingredients
+        ingredients,
+        instructions
     };
 }
 
