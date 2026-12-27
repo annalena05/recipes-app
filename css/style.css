@@ -110,3 +110,8 @@ textarea {
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
+
+#recipe-form input {
+  width: 100%;
+  box-sizing: border-box;
+}
