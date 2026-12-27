@@ -8,6 +8,10 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 p {
   color: var(--textfarbe);
 }

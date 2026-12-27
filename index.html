@@ -10,18 +10,50 @@
 </head>
 <body>
     <main id="app-section">
-        <div id="recipe-controls" class="button-group">
+        <nav id="recipe-controls" class="button-group" aria-label="Rezeptaktionen">
             <button id="show-random-recipe-btn" class="button" type="button" data-i18n="showRandomRecipe_btn" ></button>
             <button id="filter-ingredients-btn" class="button" type="button" data-i18n="filterIngredients_btn" ></button>
             <button id="show-all-btn" class="button" type="button" data-i18n="showAll_btn" ></button>
-        </div>
-        <div id="filter-panel" hidden>
+            <button id="new-recipe-btn" class="button" type="button" data-i18n="newRecipe_btn"></button>
+        </nav>
+        <section id="filter-panel" class="tinted-box" hidden>
             <input id="filter-text" type="text" placeholder="Titel oder Zutat...">
-            <input id="filter-time" type="number" placeholder="Max. Minuten">
-        </div>
+            <input id="filter-time" type="number" min="1" placeholder="Max. Minuten">
+        </section>
+
+        <section id="recipe-form-section" class="tinted-box" hidden>
+            <form id="recipe-form">
+                <label>
+                    Titel
+                    <input id="recipe-title" type="text" required placeholder="z. B. Pfannkuchen">
+                </label>
+
+                <label>
+                    Zubereitungszeit (Min.)
+                    <input id="recipe-time" type="number" min="0" placeholder="z. B. 20">
+                </label>
+
+                <label>
+                    Portionen
+                    <input id="recipe-servings" type="number" min="1" placeholder="z. B. 2">
+                </label>
+
+                <fieldset>
+                    <legend>Zutaten</legend>
+                    <div id="form-ingredients-list"></div>
+                    <button id="add-ingredient-btn" class="button" type="button">+ Zutat</button>
+                </fieldset>
+
+                <div class="button-group">
+                    <button class="button" type="submit">Speichern</button>
+                </div>
+                <p id="recipe-form-status" role="status"></p>
+            </form>
+        </section>
+
         <div id="recipes-list"></div>
     </main>
 
-    <script type="module" src="js/app.js"></script>
+    <script type="module" src="./js/main.js"></script>
 </body>
 </html>

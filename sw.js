@@ -1,10 +1,15 @@
-const CACHE_NAME = 'rezepte-app-v2';
+const CACHE_NAME = 'rezepte-app-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './css/style.css',
-  './js/app.js',
+  './js/main.js',
+  './js/state.js',
   './js/labels.js',
+  './js/api/recipesApi.js',
+  './js/ui/renderList.js',
+  './js/ui/filters.js',
+  './js/ui/recipeForm.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'

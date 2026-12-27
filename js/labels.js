@@ -5,4 +5,5 @@ export const LABELS = {
   showRandomRecipe_btn: 'Zufälliges Rezept',
   filterIngredients_btn: 'Rezepte filtern',
   showAll_btn: 'Alle Rezepte',
+  newRecipe_btn: 'Neues Rezept',
 };
