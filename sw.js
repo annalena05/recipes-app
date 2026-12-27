@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rezepte-app-v5';
+const CACHE_NAME = 'rezepte-app-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -48,8 +48,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App-Dateien (Cache-First)
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+    // App-Dateien (Network-First mit Cache-Fallback)
+    event.respondWith(
+    fetch(event.request)
+        .then((response) => {
+        if (response.ok && event.request.method === 'GET') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+
 });
