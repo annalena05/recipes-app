@@ -5,6 +5,9 @@ const form = document.getElementById('recipe-form');
 const ingredientsContainer = document.getElementById('form-ingredients-list');
 const addIngredientBtn = document.getElementById('add-ingredient-btn');
 const statusEl = document.getElementById('recipe-form-status');
+const tagsInput = document.getElementById('recipe-tags-input');
+const tagsContainer = document.getElementById('form-tags-list');
+let tags = [];
 
 function createIngredientRow(prefill = {}) {
     const row = document.createElement('div');
@@ -53,6 +56,8 @@ export function setRecipeFormVisible(visible) {
 export function resetRecipeForm() {
     if (!form) return;
     form.reset();
+    tags = [];
+    renderTags();
     if (ingredientsContainer) {
         ingredientsContainer.textContent = '';
         ingredientsContainer.appendChild(createIngredientRow());
@@ -89,14 +94,15 @@ function collectPayload() {
         throw new Error('Bitte mindestens eine Zutat angeben.');
     }
 
-    const instructions = instructionsInput.value.trim();
+    const instructions = instructionsInput?.value.trim() ?? '';
 
     return {
         title,
         prep_time_minutes: prepTimeRaw === '' ? null : Number(prepTimeRaw),
         servings: servingsRaw === '' ? null : Number(servingsRaw),
         ingredients,
-        instructions
+        instructions,
+        tags
     };
 }
 
@@ -123,5 +129,60 @@ export function bindRecipeForm(onCreated) {
             console.error(err);
             if (statusEl) statusEl.textContent = err.message ?? 'Speichern fehlgeschlagen';
         }
+    });
+}
+
+function normalizeTag(raw) {
+    return raw.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function addTag(raw) {
+    const tag = normalizeTag(raw);
+    if (!tag || tags.includes(tag)) return;
+    tags.push(tag);
+    renderTags();
+}
+
+function removeTag(tagToRemove) {
+    tags = tags.filter((t) => t !== tagToRemove);
+    renderTags();
+}
+
+tagsInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        addTag(tagsInput.value);
+        tagsInput.value = '';
+    } else if (e.key === 'Backspace' && !tagsInput.value && tags.length) {
+        removeTag(tags[tags.length-1]);
+    }
+});
+
+tagsInput.addEventListener('change', () => {
+  tagsInput.value
+    .split(',')
+    .forEach((part) => addTag(part));
+  tagsInput.value = '';
+});
+
+function renderTags() {
+    if (!tagsContainer) return;
+    tagsContainer.textContent = '';
+
+    tags.forEach((tag) => {
+        const chip = document.createElement('span');
+        chip.className = 'tag-chip';
+
+        const label = document.createElement('span');
+        label.textContent = tag;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.textContent = '×';
+        removeBtn.setAttribute('aria-label', `Tag ${tag} entfernen`);
+        removeBtn.addEventListener('click', () => removeTag(tag));
+
+        chip.append(label, removeBtn);
+        tagsContainer.appendChild(chip);
     });
 }
